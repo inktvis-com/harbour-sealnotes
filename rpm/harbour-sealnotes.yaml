@@ -1,0 +1,23 @@
+Name: harbour-sealnotes
+Summary: Bear-like Markdown notes for Sailfish OS
+Version: 0.1.0
+Release: 1
+License: MIT
+Sources:
+  - '%{name}-%{version}.tar.gz'
+BuildRequires:
+  - pkgconfig(Qt5Core)
+  - pkgconfig(Qt5Gui)
+  - pkgconfig(Qt5Qml)
+  - pkgconfig(Qt5Quick)
+  - pkgconfig(sailfishapp)
+PkgConfigBR:
+  - Qt5Test
+Macros:
+  - '%qmake_install: %{__qmake} PREFIX=%{installroot}%{_bindir} ...'
+Builder: qmake
+Files:
+  - '%{_bindir}/%{name}'
+  - '%{_datadir}/%{name}'
+  - '%{_datadir}/applications/%{name}.desktop'
+  - '%{_datadir}/icons/hicolor/*/apps/%{name}.png'

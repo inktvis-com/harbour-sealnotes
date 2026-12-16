@@ -1,0 +1,49 @@
+import QtQuick 2.6
+import Sailfish.Silica 1.0
+
+CoverPage {
+    id: cover
+
+    property var pinned: noteStore.firstPinnedNote()
+
+    SilicaFlickable {
+        anchors.fill: parent
+        contentHeight: column.height
+
+        Column {
+            id: column
+            width: parent.width
+            spacing: Theme.paddingMedium
+
+            CoverLabel {
+                text: "Seal Notes"
+                horizontalAlignment: Text.AlignHCenter
+            }
+
+            Label {
+                width: parent.width - 2 * Theme.horizontalPageMargin
+                x: Theme.horizontalPageMargin
+                truncationMode: TruncationMode.Fade
+                font.bold: true
+                color: Theme.highlightColor
+                text: cover.pinned && cover.pinned.title ? cover.pinned.title : qsTr("No pinned note")
+            }
+
+            Label {
+                width: parent.width - 2 * Theme.horizontalPageMargin
+                x: Theme.horizontalPageMargin
+                wrapMode: Text.Wrap
+                maximumLineCount: 6
+                truncationMode: TruncationMode.Fade
+                font.pixelSize: Theme.fontSizeSmall
+                color: Theme.secondaryColor
+                text: cover.pinned && cover.pinned.preview ? cover.pinned.preview : ""
+            }
+        }
+    }
+
+    CoverAction {
+        icon.source: "image://theme/icon-cover-new"
+        onTriggered: noteStore.createNote("")
+    }
+}

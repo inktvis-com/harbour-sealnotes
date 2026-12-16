@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Seal Notes
+Exec=/usr/bin/harbour-sealnotes
+Icon=harbour-sealnotes
+X-Nemo-Application-Type=silica-qt5
+X-HarbourBackup=app-data
