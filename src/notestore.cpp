@@ -76,7 +76,9 @@ void NoteStore::saveIndex()
 
 QString NoteStore::newUuid()
 {
-    return QUuid::createUuid().toString(QUuid::WithoutBraces);
+    // QUuid::WithoutBraces is unavailable in Sailfish OS Qt 5.6
+    QString s = QUuid::createUuid().toString();
+    return s.mid(1, s.length() - 2);
 }
 
 void NoteStore::onDirectoryChanged(const QString &)
@@ -356,7 +358,7 @@ bool NoteStore::toggleCheckbox(const QString &uuid, int checkboxIndex)
 
 QString NoteStore::exportHtml(const QString &uuid) const
 {
-    return MarkdownParser::toHtml(noteText(uuid));
+    return MarkdownParser::toHtmlStatic(noteText(uuid));
 }
 
 QString NoteStore::exportNote(const QString &uuid, const QString &format) const
@@ -367,7 +369,7 @@ QString NoteStore::exportNote(const QString &uuid, const QString &format) const
     QString ext = format == QLatin1String("html") ? QStringLiteral("html")
                 : format == QLatin1String("txt")  ? QStringLiteral("txt")
                                                   : QStringLiteral("md");
-    QString body = ext == QLatin1String("html") ? MarkdownParser::toHtml(text) : text;
+    QString body = ext == QLatin1String("html") ? MarkdownParser::toHtmlStatic(text) : text;
     QDir outDir(QDir::homePath() + QStringLiteral("/Documents/sealnotes-export"));
     outDir.mkpath(outDir.absolutePath());
     QString title = m_cache.value(uuid).value(QStringLiteral("title")).toString();

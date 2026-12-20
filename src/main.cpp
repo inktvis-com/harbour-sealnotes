@@ -1,7 +1,7 @@
 #include <QGuiApplication>
 #include <QQuickView>
 #include <QQmlContext>
-#include <SailfishApp>
+#include <sailfishapp.h>
 
 #include "notestore.h"
 #include "notemodel.h"
