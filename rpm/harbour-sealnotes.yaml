@@ -1,6 +1,7 @@
 Name: harbour-sealnotes
 Summary: Bear-like Markdown notes for Sailfish OS
 Version: '0.1.1'
+Group: Applications/Productivity
 Release: 1
 License: MIT
 Sources:
