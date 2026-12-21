@@ -1,7 +1,7 @@
 import QtQuick 2.6
 import Sailfish.Silica 1.0
 
-CoverPage {
+CoverBackground {
     id: cover
 
     property var pinned: noteStore.firstPinnedNote()
@@ -45,8 +45,12 @@ CoverPage {
         }
     }
 
-    CoverAction {
-        icon.source: "image://theme/icon-cover-new"
-        onTriggered: noteStore.createNote("")
+    CoverActionList {
+        id: coverAction
+
+        CoverAction {
+            icon.source: "image://theme/icon-cover-new"
+            onTriggered: noteStore.createNote("")
+        }
     }
 }
