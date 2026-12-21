@@ -15,9 +15,12 @@ CoverPage {
             width: parent.width
             spacing: Theme.paddingMedium
 
-            CoverLabel {
-                text: "Seal Notes"
+            Label {
+                width: parent.width
                 horizontalAlignment: Text.AlignHCenter
+                font.pixelSize: Theme.fontSizeLarge
+                color: Theme.highlightColor
+                text: "Seal Notes"
             }
 
             Label {
