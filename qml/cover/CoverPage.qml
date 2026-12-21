@@ -49,7 +49,7 @@ CoverBackground {
         id: coverAction
 
         CoverAction {
-            icon.source: "image://theme/icon-cover-new"
+            iconSource: "image://theme/icon-cover-new"
             onTriggered: noteStore.createNote("")
         }
     }
