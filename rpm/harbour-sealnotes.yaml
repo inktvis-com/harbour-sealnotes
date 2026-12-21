@@ -1,21 +1,19 @@
 Name: harbour-sealnotes
 Summary: Bear-like Markdown notes for Sailfish OS
 Version: '0.1.1'
-Group: Applications/Productivity
 Release: 1
+Group: Applications/Productivity
 License: MIT
+URL: https://github.com/inktvis-com/harbour-sealnotes
 Sources:
   - '%{name}-%{version}.tar.gz'
-BuildRequires:
-  - pkgconfig(Qt5Core)
-  - pkgconfig(Qt5Gui)
-  - pkgconfig(Qt5Qml)
-  - pkgconfig(Qt5Quick)
-  - pkgconfig(sailfishapp)
 PkgConfigBR:
+  - Qt5Core
+  - Qt5Gui
+  - Qt5Qml
+  - Qt5Quick
   - Qt5Test
-Macros:
-  - '%qmake_install: %{__qmake} PREFIX=%{installroot}%{_bindir} ...'
+  - sailfishapp
 Builder: qmake
 Files:
   - '%{_bindir}/%{name}'
