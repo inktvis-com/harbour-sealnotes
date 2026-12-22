@@ -1,7 +1,7 @@
 import QtQuick 2.6
 import Sailfish.Silica 1.0
 import Sailfish.Share 1.0
-import Qt.labs.settings 1.0
+import "../components"
 
 Page {
     id: editPage
@@ -10,11 +10,7 @@ Page {
 
     allowedOrientations: Orientation.All
 
-    Settings {
-        id: settings
-        property bool monoFont: false
-        property string theme: "dark" // TODO phase 2: light / sepia themes
-    }
+    Settings { id: settings }
 
     SilicaFlickable {
         id: pager
