@@ -59,7 +59,7 @@ Page {
             width: parent.width
             y: Theme.paddingLarge
             focus: true
-            autoExpand: true
+            height: Math.max(implicitHeight, flick.height - 2 * Theme.paddingLarge)
             font.family: settings.monoFont ? "monospace" : Theme.fontFamily
             font.pixelSize: Theme.fontSizeMedium
             text: noteStore.noteText(editPage.noteUuid)
