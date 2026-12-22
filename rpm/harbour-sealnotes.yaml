@@ -11,10 +11,6 @@ BuildRequires:
   - pkgconfig(Qt5Qml)
   - pkgconfig(Qt5Quick)
   - pkgconfig(sailfishapp)
-PkgConfigBR:
-  - Qt5Test
-Macros:
-  - '%qmake_install: %{__qmake} PREFIX=%{installroot}%{_bindir} ...'
 Builder: qmake
 Files:
   - '%{_bindir}/%{name}'

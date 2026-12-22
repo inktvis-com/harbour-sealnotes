@@ -70,7 +70,7 @@ Page {
 
             onClicked: pageStack.push(Qt.resolvedUrl("NoteEditPage.qml"), { "noteUuid": model.uuid })
 
-            onPressAndHold: contextMenu.open = true
+            onPressAndHold: openMenu()
 
             ContextMenu {
                 id: contextMenu

@@ -76,7 +76,8 @@ void NoteStore::saveIndex()
 
 QString NoteStore::newUuid()
 {
-    return QUuid::createUuid().toString(QUuid::WithoutBraces);
+    // QUuid::WithoutBraces needs Qt 5.11; Sailfish OS ships Qt 5.6, so strip braces manually.
+    return QUuid::createUuid().toString().mid(1, 36);
 }
 
 void NoteStore::onDirectoryChanged(const QString &)
@@ -166,7 +167,7 @@ QVariantMap NoteStore::createNote(const QString &text)
         return QVariantMap();
     QVariantMap meta;
     meta[QStringLiteral("pinned")] = false;
-    meta[QStringLiteral("created")] = QDateTime::currentMSecsSinceEpoch();
+    meta[QStringLiteral("created")] = QDateTime::currentDateTime().toMSecsSinceEpoch();
     m_index.insert(uuid, meta);
     saveIndex();
     reload();
@@ -267,7 +268,7 @@ QStringList NoteStore::tags() const
         for (const QString &t : noteTags)
             all.insert(t);
     }
-    QStringList result = all.toList();
+    QStringList result = all.values();
     result.sort(Qt::CaseInsensitive);
     return result;
 }

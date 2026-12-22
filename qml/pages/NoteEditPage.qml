@@ -21,8 +21,21 @@ Page {
         anchors.fill: parent
         contentWidth: width * 2
         flickableDirection: Flickable.HorizontalFlick
-        snapMode: SnapOneItem
         interactive: true
+
+        // SilicaFlickable (Qt 5.6 Flickable) has no snapMode; snap to the nearest pane manually.
+        onMovementEnded: {
+            snapAnim.to = Math.round(contentX / width) * width
+            snapAnim.restart()
+        }
+
+        NumberAnimation {
+            id: snapAnim
+            target: pager
+            property: "contentX"
+            duration: 200
+            easing.type: Easing.OutQuad
+        }
 
         // ---- Edit pane ----
         Item {
@@ -99,7 +112,7 @@ Page {
         }
         MenuItem {
             text: qsTr("Delete")
-            onClicked: remorse.execute(editPage, qsTr("Deleting"), function () {
+            onClicked: remorse.execute(qsTr("Deleting"), function () {
                 noteStore.deleteNote(editPage.noteUuid)
                 pageStack.pop()
             })

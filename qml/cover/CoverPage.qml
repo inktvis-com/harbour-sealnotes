@@ -43,7 +43,10 @@ CoverPage {
     }
 
     CoverAction {
-        icon.source: "image://theme/icon-cover-new"
-        onTriggered: noteStore.createNote("")
+        iconSource: "image://theme/icon-cover-new"
+        onTriggered: {
+            noteStore.createNote("")
+            appWindow.activate()
+        }
     }
 }
