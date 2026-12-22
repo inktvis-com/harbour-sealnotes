@@ -51,15 +51,6 @@ Page {
                 onTextChanged: saveTimer.restart()
             }
 
-            Rectangle {
-                id: caret
-                width: 2
-                color: Theme.highlightColor
-                visible: editor.focus && editor.cursorVisible !== false
-                x: editor.cursorRectangle.x - 1
-                y: editor.cursorRectangle.y
-                height: editor.cursorRectangle.height
-            }
 
             Timer {
                 id: saveTimer
