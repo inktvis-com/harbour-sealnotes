@@ -15,6 +15,7 @@ Page {
         }
 
         delegate: ListItem {
+            id: tagItem
             contentHeight: Theme.itemSizeSmall
 
             onClicked: {
@@ -28,7 +29,7 @@ Page {
                 x: Theme.horizontalPageMargin + model.depth * Theme.paddingLarge * 2
                 anchors.verticalCenter: parent.verticalCenter
                 text: "#" + model.tagLabel
-                color: tagList.currentIndex === index && tagMouse.pressed
+                color: tagItem.highlighted
                        ? Theme.highlightColor : Theme.primaryColor
             }
             Label {
