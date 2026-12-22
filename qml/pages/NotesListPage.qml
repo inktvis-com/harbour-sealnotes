@@ -67,7 +67,7 @@ Page {
         delegate: ListItem {
             id: listItem
             property var noteTags: model.tags !== undefined ? model.tags : []
-            contentHeight: Theme.itemSizeMedium
+            contentHeight: noteRow.height + Theme.paddingMedium
 
             onClicked: pageStack.push(Qt.resolvedUrl("NoteEditPage.qml"), { "noteUuid": model.uuid })
 
@@ -100,12 +100,14 @@ Page {
             }
 
             Row {
+                id: noteRow
                 anchors {
                     left: parent.left
                     leftMargin: Theme.horizontalPageMargin
                     right: parent.right
                     rightMargin: Theme.horizontalPageMargin
-                    verticalCenter: parent.verticalCenter
+                    top: parent.top
+                    topMargin: Theme.paddingMedium
                 }
                 spacing: Theme.paddingMedium
 
