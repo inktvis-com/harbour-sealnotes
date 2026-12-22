@@ -66,6 +66,7 @@ Page {
 
         delegate: ListItem {
             id: listItem
+            property var noteTags: model.tags !== undefined ? model.tags : []
             contentHeight: Theme.itemSizeMedium
 
             onClicked: pageStack.push(Qt.resolvedUrl("NoteEditPage.qml"), { "noteUuid": model.uuid })
@@ -136,7 +137,7 @@ Page {
                     Row {
                         spacing: Theme.paddingSmall
                         Repeater {
-                            model: model.tags
+                            model: listItem.noteTags
                             delegate: Label {
                                 text: "#" + modelData
                                 font.pixelSize: Theme.fontSizeSmall
