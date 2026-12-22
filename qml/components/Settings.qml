@@ -7,11 +7,9 @@ QtObject {
 
     property bool monoFont: _read("monoFont", false)
     property string theme: _read("theme", "dark")
-    property bool liveStyling: _read("liveStyling", true)
 
     onMonoFontChanged: _write("monoFont", monoFont)
     onThemeChanged: _write("theme", theme)
-    onLiveStylingChanged: _write("liveStyling", liveStyling)
 
     function _db() {
         try {
