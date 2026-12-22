@@ -1,16 +1,12 @@
 import QtQuick 2.6
 import Sailfish.Silica 1.0
-import Qt.labs.settings 1.0
+import "../components"
 
 Page {
     id: settingsPage
     allowedOrientations: Orientation.All
 
-    Settings {
-        id: settings
-        property bool monoFont: false
-        property string theme: "dark"
-    }
+    Settings { id: settings }
 
     SilicaFlickable {
         anchors.fill: parent
