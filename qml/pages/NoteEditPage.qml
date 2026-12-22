@@ -13,101 +13,69 @@ Page {
     Settings { id: settings }
 
     SilicaFlickable {
-        id: pager
+        id: flick
         anchors.fill: parent
-        contentWidth: width * 2
-        flickableDirection: Flickable.HorizontalFlick
-        interactive: true
+        contentHeight: editor.height + 2 * Theme.paddingLarge
 
-        // ---- Edit pane ----
-        Item {
-            id: editPane
-            width: pager.width
-            height: pager.height
-
-            Text {
-                id: highlightLayer
-                anchors.fill: parent
-                anchors.margins: Theme.horizontalPageMargin
-                textFormat: Text.RichText
-                wrapMode: Text.Wrap
-                font.family: settings.monoFont ? "monospace" : Theme.fontFamily
-                font.pixelSize: Theme.fontSizeMedium
-                color: Theme.primaryColor
-                text: markdown.toHtml(editor.text)
-                visible: editor.text.length > 0
+        PullDownMenu {
+            MenuItem {
+                text: qsTr("Preview")
+                onClicked: {
+                    noteStore.saveNote(editPage.noteUuid, editor.text)
+                    pageStack.push(Qt.resolvedUrl("NotePreviewPage.qml"), { "noteUuid": editPage.noteUuid })
+                }
             }
-
-            TextArea {
-                id: editor
-                anchors.fill: parent
-                focus: true
-                font.family: settings.monoFont ? "monospace" : Theme.fontFamily
-                font.pixelSize: Theme.fontSizeMedium
-                color: "transparent"
-                text: noteStore.noteText(editPage.noteUuid)
-                wrapMode: TextEdit.Wrap
-
-                onTextChanged: saveTimer.restart()
+            MenuItem {
+                text: settings.monoFont ? qsTr("Monospaced: on") : qsTr("Monospaced: off")
+                onClicked: settings.monoFont = !settings.monoFont
             }
-
-
-            Timer {
-                id: saveTimer
-                interval: 800
-                onTriggered: noteStore.saveNote(editPage.noteUuid, editor.text)
+            MenuItem {
+                text: noteStore.isPinned(editPage.noteUuid) ? qsTr("Unpin note") : qsTr("Pin note")
+                onClicked: noteStore.setPinned(editPage.noteUuid, !noteStore.isPinned(editPage.noteUuid))
+            }
+            MenuItem {
+                text: qsTr("Export .md")
+                onClicked: shareFile(noteStore.exportNote(editPage.noteUuid, "md"), "text/markdown")
+            }
+            MenuItem {
+                text: qsTr("Export .txt")
+                onClicked: shareFile(noteStore.exportNote(editPage.noteUuid, "txt"), "text/plain")
+            }
+            MenuItem {
+                text: qsTr("Export .html")
+                onClicked: shareFile(noteStore.exportNote(editPage.noteUuid, "html"), "text/html")
+            }
+            MenuItem {
+                text: qsTr("Delete")
+                onClicked: remorse.execute(qsTr("Deleting"), function () {
+                    noteStore.deleteNote(editPage.noteUuid)
+                    pageStack.pop()
+                })
             }
         }
 
-        // ---- Preview pane ----
-        NotePreviewPage {
-            id: previewPane
-            width: pager.width
-            height: pager.height
-            x: pager.width
-            noteUuid: editPage.noteUuid
+        TextArea {
+            id: editor
+            width: parent.width
+            y: Theme.paddingLarge
+            focus: true
+            autoExpand: true
+            font.family: settings.monoFont ? "monospace" : Theme.fontFamily
+            font.pixelSize: Theme.fontSizeMedium
+            text: noteStore.noteText(editPage.noteUuid)
+            wrapMode: TextEdit.Wrap
+
+            onTextChanged: saveTimer.restart()
         }
     }
 
-    PullDownMenu {
-        MenuItem {
-            text: settings.monoFont ? qsTr("Monospaced: on") : qsTr("Monospaced: off")
-            onClicked: settings.monoFont = !settings.monoFont
-        }
-        MenuItem {
-            text: qsTr("Share / export")
-            onClicked: exportMenu.open()
-        }
-        MenuItem {
-            text: noteStore.isPinned(editPage.noteUuid) ? qsTr("Unpin note") : qsTr("Pin note")
-            onClicked: noteStore.setPinned(editPage.noteUuid, !noteStore.isPinned(editPage.noteUuid))
-        }
-        MenuItem {
-            text: qsTr("Delete")
-            onClicked: remorse.execute(editPage, qsTr("Deleting"), function () {
-                noteStore.deleteNote(editPage.noteUuid)
-                pageStack.pop()
-            })
-        }
+    Timer {
+        id: saveTimer
+        interval: 800
+        onTriggered: noteStore.saveNote(editPage.noteUuid, editor.text)
     }
 
     RemorsePopup { id: remorse }
-
-    ContextMenu {
-        id: exportMenu
-        MenuItem {
-            text: qsTr("Markdown (.md)")
-            onClicked: shareFile(noteStore.exportNote(editPage.noteUuid, "md"), "text/markdown")
-        }
-        MenuItem {
-            text: qsTr("Plain text (.txt)")
-            onClicked: shareFile(noteStore.exportNote(editPage.noteUuid, "txt"), "text/plain")
-        }
-        MenuItem {
-            text: qsTr("HTML (.html)")
-            onClicked: shareFile(noteStore.exportNote(editPage.noteUuid, "html"), "text/html")
-        }
-    }
 
     function shareFile(path, mime) {
         if (path === "")
