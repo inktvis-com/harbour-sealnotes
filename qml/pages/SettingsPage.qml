@@ -34,13 +34,6 @@ Page {
                 onClicked: settings.monoFont = checked
             }
 
-            TextSwitch {
-                x: Theme.horizontalPageMargin
-                width: parent.width - 2 * Theme.horizontalPageMargin
-                text: qsTr("Live Markdown styling while typing")
-                checked: settings.liveStyling
-                onClicked: settings.liveStyling = checked
-            }
 
             ComboBox {
                 id: themeBox
