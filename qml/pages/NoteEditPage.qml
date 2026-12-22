@@ -87,7 +87,7 @@ Page {
         }
         MenuItem {
             text: qsTr("Share / export")
-            onClicked: exportMenu.open = true
+            onClicked: exportMenu.open()
         }
         MenuItem {
             text: noteStore.isPinned(editPage.noteUuid) ? qsTr("Unpin note") : qsTr("Pin note")
