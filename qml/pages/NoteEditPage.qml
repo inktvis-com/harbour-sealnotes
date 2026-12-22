@@ -45,7 +45,6 @@ Page {
                 font.family: settings.monoFont ? "monospace" : Theme.fontFamily
                 font.pixelSize: Theme.fontSizeMedium
                 color: "transparent"
-                selectionColor: Theme.rgba(Theme.highlightBackgroundColor, 0.35)
                 text: noteStore.noteText(editPage.noteUuid)
                 wrapMode: TextEdit.Wrap
 
