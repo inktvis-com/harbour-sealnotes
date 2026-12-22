@@ -28,7 +28,7 @@ Page {
                 }
                 MenuItem {
                     text: qsTr("Delete forever")
-                    onClicked: remorse.execute(trashItem, qsTr("Deleted forever"), function () {
+                    onClicked: remorse.execute(qsTr("Deleted forever"), function () {
                         noteStore.purgeNote(model.uuid)
                     })
                 }
