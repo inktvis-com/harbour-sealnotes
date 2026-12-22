@@ -34,6 +34,14 @@ Page {
                 onClicked: settings.monoFont = checked
             }
 
+            TextSwitch {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * Theme.horizontalPageMargin
+                text: qsTr("Live Markdown styling while typing")
+                checked: settings.liveStyling
+                onClicked: settings.liveStyling = checked
+            }
+
             ComboBox {
                 id: themeBox
                 x: Theme.horizontalPageMargin
@@ -91,7 +99,7 @@ Page {
                     width: parent.width - 2 * Theme.horizontalPageMargin
                     wrapMode: Text.Wrap
                     font.pixelSize: Theme.fontSizeSmall
-                    text: qsTr("Bear-like Markdown notes for Sailfish OS. Version 0.1.0. MIT licensed.")
+                    text: qsTr("Bear-like Markdown notes for Sailfish OS. Version 0.2.0. MIT licensed.")
                 }
             }
         }
