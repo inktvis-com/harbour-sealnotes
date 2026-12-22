@@ -17,7 +17,6 @@ Page {
         anchors.fill: parent
         contentWidth: width * 2
         flickableDirection: Flickable.HorizontalFlick
-        snapMode: SnapOneItem
         interactive: true
 
         // ---- Edit pane ----
