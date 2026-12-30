@@ -14,29 +14,33 @@ Page {
 
     // ---- Markdown helpers ----
     function wrapSelection(before, after, placeholder) {
+        var text = editor.text
         var start = editor.selectionStart
         var end = editor.selectionEnd
-        var mid = editor.selectedText.length > 0 ? editor.selectedText : placeholder
-        if (start !== end)
-            editor.remove(start, end)
-        editor.insert(start, before + mid + after)
-        editor.cursorPosition = start + before.length + mid.length
+        var mid = text.substring(start, end)
+        if (mid.length === 0)
+            mid = placeholder
+        var newPos = start + before.length + mid.length
+        editor.text = text.substring(0, start) + before + mid + after + text.substring(end)
+        editor.cursorPosition = newPos
         editor.forceActiveFocus()
     }
 
     function prefixLine(prefix) {
+        var text = editor.text
         var pos = editor.cursorPosition
         var lineStart = pos
-        while (lineStart > 0 && editor.text.charAt(lineStart - 1) !== "\n")
+        while (lineStart > 0 && text.charAt(lineStart - 1) !== "\n")
             lineStart--
-        editor.insert(lineStart, prefix)
+        editor.text = text.substring(0, lineStart) + prefix + text.substring(lineStart)
         editor.cursorPosition = pos + prefix.length
         editor.forceActiveFocus()
     }
 
     function insertAtCursor(snippet) {
+        var text = editor.text
         var pos = editor.cursorPosition
-        editor.insert(pos, snippet)
+        editor.text = text.substring(0, pos) + snippet + text.substring(pos)
         editor.cursorPosition = pos + snippet.length
         editor.forceActiveFocus()
     }
