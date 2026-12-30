@@ -27,6 +27,9 @@ QString MarkdownParser::renderInline(const QString &text)
     static const QRegularExpression italicRe(QStringLiteral("\\*([^*]+)\\*"));
     s.replace(italicRe, QStringLiteral("<i>%1</i>"));
 
+    static const QRegularExpression italicUsRe(QStringLiteral("_([^_]+)_"));
+    s.replace(italicUsRe, QStringLiteral("<i>%1</i>"));
+
     static const QRegularExpression strikeRe(QStringLiteral("~~([^~]+)~~"));
     s.replace(strikeRe, QStringLiteral("<s>%1</s>"));
 
