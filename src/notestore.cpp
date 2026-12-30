@@ -10,6 +10,7 @@
 #include <QTextStream>
 #include <QTimer>
 #include <QUuid>
+#include <QStandardPaths>
 #include <QDateTime>
 #include <QDebug>
 
@@ -17,7 +18,8 @@ static const char *INDEX_FILE = "index.json";
 static const char *TRASH_TAG = "trash";
 
 NoteStore::NoteStore(QObject *parent)
-    : NoteStore(QDir::homePath() + QStringLiteral("/.harbour-sealnotes"), parent)
+    : NoteStore(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
+                    + QStringLiteral("/notes"), parent)
 {
 }
 
