@@ -11,6 +11,8 @@
 int main(int argc, char *argv[])
 {
     QScopedPointer<QGuiApplication> app(SailfishApp::application(argc, argv));
+    app->setOrganizationName(QStringLiteral("harbour-sealnotes"));
+    app->setApplicationName(QStringLiteral("harbour-sealnotes"));
     QScopedPointer<QQuickView> view(SailfishApp::createView());
 
     NoteStore noteStore;
